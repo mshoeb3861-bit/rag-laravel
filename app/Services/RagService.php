@@ -17,11 +17,13 @@ class RagService
 
     public function ask(User $user, string $question): RagAnswer
     {
-        $questionVector = $this->vectorLiteral($this->embeddings->embed($question));
+        $questionVector = $this->vectorLiteral($this->embeddings->embed($question, $user->id));
 
         $cached = $this->findCachedAnswer($user, $questionVector);
 
         if ($cached !== null) {
+            app(UsageLogger::class)->log($user->id, 'cache_hit', 'none');
+
             return $cached;
         }
 
@@ -116,7 +118,7 @@ class RagService
             ];
         }
 
-        $answer = $this->agent->answerFromContext($question, $contexts);
+        $answer = $this->agent->answerFromContext($question, $contexts, $user->id);
 
         if ($answer === null) {
             return null;

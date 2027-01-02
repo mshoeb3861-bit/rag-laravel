@@ -31,6 +31,16 @@ return [
         'mcp_ttl_minutes' => 60,
     ],
 
+    'usage' => [
+        // Cost rates per 1M tokens, keyed by the configured model names.
+        'rates' => [
+            'openai/gpt-4o-mini' => ['input' => 0.15, 'output' => 0.60],
+            'openai/text-embedding-3-small' => ['input' => 0.02, 'output' => 0.0],
+        ],
+        'default_input' => 0.0,
+        'default_output' => 0.0,
+    ],
+
     'mcp' => [
         'url' => env('RAG_MCP_URL'),
         'timeout' => (int) env('RAG_MCP_TIMEOUT', 10),

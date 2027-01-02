@@ -16,7 +16,7 @@ class RagAgent
      *
      * @param  list<array{content: string}>  $contexts
      */
-    public function answerFromContext(string $question, array $contexts): ?string
+    public function answerFromContext(string $question, array $contexts, ?int $userId = null): ?string
     {
         $context = collect($contexts)
             ->map(fn (array $chunk, int $index) => "[Chunk {$index}]\n".$chunk['content'])
@@ -57,6 +57,15 @@ class RagAgent
         }
 
         $answer = trim((string) data_get($response->json(), 'choices.0.message.content', ''));
+
+        if ($userId !== null) {
+            app(UsageLogger::class)->log(
+                $userId,
+                'chat',
+                (string) config('rag.ai.chat_model'),
+                (array) $response->json('usage', []),
+            );
+        }
 
         if ($answer === '' || strcasecmp($answer, self::NOT_FOUND) === 0) {
             return null;

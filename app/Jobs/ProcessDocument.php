@@ -57,7 +57,7 @@ class ProcessDocument implements ShouldQueue
         $batchSize = max(1, (int) config('rag.chunks.batch_size'));
 
         foreach (array_chunk($chunks, $batchSize) as $index => $batch) {
-            $vectors = $embeddings->embedBatch($batch);
+            $vectors = $embeddings->embedBatch($batch, $this->document->user_id);
 
             $this->document->chunks()->createMany(collect($batch)
                 ->map(fn (string $content, int $i) => [

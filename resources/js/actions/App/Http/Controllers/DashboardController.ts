@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults, validateParameters } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */
@@ -17,7 +17,7 @@ DashboardController.definition = {
 
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */
@@ -49,7 +49,7 @@ DashboardController.url = (args?: { current_team?: string | number } | [current_
 
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */
@@ -60,7 +60,7 @@ DashboardController.get = (args?: { current_team?: string | number } | [current_
 
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */
@@ -71,7 +71,7 @@ DashboardController.head = (args?: { current_team?: string | number } | [current
 
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */
@@ -82,7 +82,7 @@ const DashboardControllerForm = (args?: { current_team?: string | number } | [cu
 
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */
@@ -93,7 +93,7 @@ DashboardControllerForm.get = (args?: { current_team?: string | number } | [curr
 
 /**
 * @see \App\Http\Controllers\DashboardController::__invoke
-* @see app/Http/Controllers/DashboardController.php:12
+* @see app/Http/Controllers/DashboardController.php:15
 * @param current_team - Default: '$currentTeam'
 * @route '/{current_team?}/dashboard'
 */

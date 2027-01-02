@@ -12,16 +12,16 @@ class EmbeddingService
     /**
      * @return list<float>
      */
-    public function embed(string $text): array
+    public function embed(string $text, ?int $userId = null): array
     {
-        return $this->embedBatch([$text])[0];
+        return $this->embedBatch([$text], $userId)[0];
     }
 
     /**
      * @param  list<string>  $texts
      * @return list<list<float>>
      */
-    public function embedBatch(array $texts): array
+    public function embedBatch(array $texts, ?int $userId = null): array
     {
         if ($texts === []) {
             return [];
@@ -59,6 +59,15 @@ class EmbeddingService
 
         if (count($embeddings) !== count($texts)) {
             throw new RuntimeException('The AI embedding service returned an unexpected number of results.');
+        }
+
+        if ($userId !== null) {
+            app(UsageLogger::class)->log(
+                $userId,
+                'embedding',
+                (string) config('rag.ai.embedding_model'),
+                (array) $response->json('usage', []),
+            );
         }
 
         return $embeddings;
