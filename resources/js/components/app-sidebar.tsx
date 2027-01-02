@@ -1,5 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import {
+    BookOpen,
+    FileText,
+    FolderGit2,
+    LayoutGrid,
+    Sparkles,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -15,6 +21,8 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as documentsIndex } from '@/routes/documents';
+import { show as searchShow } from '@/routes/search';
 import type { NavItem } from '@/types';
 
 export function AppSidebar() {
@@ -28,6 +36,21 @@ export function AppSidebar() {
             title: 'Dashboard',
             href: dashboardUrl,
             icon: LayoutGrid,
+        },
+        {
+            title: 'Documents',
+            href: page.props.currentTeam
+                ? documentsIndex({ current_team: page.props.currentTeam.slug })
+                      .url
+                : '#',
+            icon: FileText,
+        },
+        {
+            title: 'Search',
+            href: page.props.currentTeam
+                ? searchShow({ current_team: page.props.currentTeam.slug }).url
+                : '#',
+            icon: Sparkles,
         },
     ];
 

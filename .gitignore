@@ -1,6 +1,10 @@
 .env
+env
 .env.*
 !.env.example
+/neon
+neon
+RAG_Plans_and_Test_Cases.pdf
 /vendor
 /node_modules
 /public/build
